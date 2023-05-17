@@ -22,4 +22,22 @@ class trigger_base_t {
     bool is_present
 }
 
+class self_base_t {
+    allocation_record_t* allocations
+    struct reaction_t* executing_reaction
+    void* reactor_mutex [if LF_THREADED]
+    reactor_mode_state_t _lf__mode_state [if MODAL_REACTORS]
+}
+trigger_base_t --> self_base_t
+
+port_base_t <|-- trigger_base_t
+class port_base_t {
+    FIXME
+}
+
+action_base_t <|-- trigger_base_t
+class action_base_t {
+    FIXME
+}
+
 ```
