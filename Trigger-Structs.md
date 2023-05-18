@@ -32,12 +32,32 @@ trigger_base_t --> self_base_t
 
 port_base_t <|-- trigger_base_t
 class port_base_t {
-    FIXME
+    lf_sparse_io_record_t* sparse_record
+    int destination_channel
+    int num_destinations
 }
 
 action_base_t <|-- trigger_base_t
 class action_base_t {
-    FIXME
+    bool has_value
+    trigger_t* trigger [MERGE?]
 }
 
+trigger_t <|-- trigger_base_t
+class trigger_t {
+    reaction_t** reactions
+    int number_of_reactions
+    bool is_timer
+    interval_t offset
+    interval_t period
+    bool is_physical
+    event_t* last
+    lf_spacing_policy_t policy
+    port_status_t status
+    reactor_mode_t* mode
+    tag_t last_known_status_tag [if FEDERATED]
+    bool is_a_control_reaction_waiting [if FEDERATED]
+    tag_t intended_tag [if FEDERATED]
+    instant_t physical_time_of_arrival [if FEDERATED]
+}
 ```
