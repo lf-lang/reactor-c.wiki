@@ -1,3 +1,3 @@
 Welcome to the reactor-c wiki!
 Topics:
-* [[Trigger Structs]]
+* [[Structs in the Reactor-C Runtime]]
