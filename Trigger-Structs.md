@@ -40,10 +40,10 @@ class port_base_t {
 action_base_t <|-- trigger_base_t
 class action_base_t {
     bool has_value
-    trigger_t* trigger [MERGE?]
+    trigger_t* trigger
 }
 
-trigger_t <|-- trigger_base_t
+action_base_t --> trigger_t
 class trigger_t {
     reaction_t** reactions
     int number_of_reactions
@@ -59,5 +59,22 @@ class trigger_t {
     bool is_a_control_reaction_waiting [if FEDERATED]
     tag_t intended_tag [if FEDERATED]
     instant_t physical_time_of_arrival [if FEDERATED]
+}
+
+NNNNN_self_t <|-- self_base_t
+class NNNNN_self_t {
+    pointers to ports
+    pointers to actions
+    pointers to timers
+}
+
+NNNN_portname_t <|-- port_base_t
+class NNNN_portname_t {
+    T value
+}
+
+NNNN_actionname_t <|-- action_base_t
+class NNNN_actionname_t {
+    T value
 }
 ```
