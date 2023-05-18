@@ -1,7 +1,25 @@
 The C target uses a form of "inheritance" in struct definitions.
-FIXME: More.
+By convention, when a struct type `A` extends a struct type `B`, then the first field of `A` will have name `base` and type `B`.  For example,
+```
+typedef struct B {
+    int b_element;
+} B;
+typedef struct A {
+    B base;
+    int a_element;
+} A;
+```
+Given a pointer `p` of type `A*`, you can access `b_element` as `p->base.b_element`.
+If you further extend the hierarchy:
+```
+typedef struct C {
+    A base;
+    int c_element;
+}
+```
+then you can access `b_element` as `p->base.base.b_element`.
 
-Here is a class diagram of some of the basic classes:
+Here is a class diagram of some of the basic classes used in the C runtime:
 ```mermaid
 classDiagram
 class token_type_t {
@@ -16,8 +34,8 @@ class token_template_t {
     size_t length
 }
 
-trigger_base_t <|-- token_template_t
-class trigger_base_t {
+lf_port_or_action_t <|-- token_template_t
+class lf_port_or_action_t {
     self_base_t* parent
     bool is_present
 }
@@ -28,22 +46,22 @@ class self_base_t {
     void* reactor_mutex [if LF_THREADED]
     reactor_mode_state_t _lf__mode_state [if MODAL_REACTORS]
 }
-trigger_base_t --> self_base_t
+lf_port_or_action_t --> self_base_t
 
-port_base_t <|-- trigger_base_t
-class port_base_t {
+lf_port_base_t <|-- lf_port_or_action_t
+class lf_port_base_t {
     lf_sparse_io_record_t* sparse_record
     int destination_channel
     int num_destinations
 }
 
-action_base_t <|-- trigger_base_t
-class action_base_t {
+lf_action_base_t <|-- lf_port_or_action_t
+class lf_action_base_t {
     bool has_value
     trigger_t* trigger
 }
 
-action_base_t --> trigger_t
+lf_action_base_t --> trigger_t
 class trigger_t {
     reaction_t** reactions
     int number_of_reactions
@@ -68,12 +86,12 @@ class NNNNN_self_t {
     pointers to timers
 }
 
-NNNN_portname_t <|-- port_base_t
+NNNN_portname_t <|-- lf_port_base_t
 class NNNN_portname_t {
     T value
 }
 
-NNNN_actionname_t <|-- action_base_t
+NNNN_actionname_t <|-- lf_action_base_t
 class NNNN_actionname_t {
     T value
 }
