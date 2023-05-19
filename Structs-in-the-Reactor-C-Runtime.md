@@ -43,6 +43,14 @@ NNNN_actionname_t <|-- lf_action_internal_t
 class lf_action_internal_t {
    trigger_t* trigger
 }
+
+NNNNN_self_t <|-- self_base_t
+class NNNNN_self_t {
+    self_base_t base
+    instances of ports
+    instances of actions
+    instances of timers
+}
 ```
 
 The internal structs contain information that a reaction body will not normally use and cannot safely use (the data structure may change in the future).
@@ -88,13 +96,6 @@ class lf_action_base_t {
 }
 
 lf_action_base_t --> trigger_t
-
-NNNNN_self_t <|-- self_base_t
-class NNNNN_self_t {
-    pointers to ports
-    pointers to actions
-    pointers to timers
-}
 ```
 
 ## Supporting Structs
