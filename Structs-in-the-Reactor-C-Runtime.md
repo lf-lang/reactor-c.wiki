@@ -8,9 +8,9 @@ When a reaction body refers to a port or action by name, it sees structs whose t
 ```mermaid
 classDiagram
 class NNNN_portname_t {
-    bool is_present
     lf_token_t* token
     size_t length
+    bool is_present
     self_base_t* parent
     lf_port_internal_t _base
     T value
@@ -24,9 +24,9 @@ class lf_port_internal_t {
 }
 
 class NNNN_actionname_t {
-    bool is_present
     lf_token_t* token
     size_t length
+    bool is_present
     self_base_t* parent
     lf_action_internal_t _base
     bool has_value
