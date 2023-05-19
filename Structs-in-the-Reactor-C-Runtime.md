@@ -2,6 +2,12 @@
 
 This page describes some basic structs used in the C runtime that the strategy of [[Inheritance in C]].
 
+**FIXME:** The structs below omit an element that is currently the first element of all the structs:
+```C
+    lf_token_type_t type
+```
+We hope to remove this to reduce memory footprint.
+
 ## User Facing Structs
 
 When a reaction body refers to a port or action by name, it sees structs whose type follow the following pattern:
@@ -37,13 +43,13 @@ NNNN_actionname_t <|-- lf_action_internal_t
 class lf_action_internal_t {
    trigger_t* trigger
 }
-
-
 ```
+
+The internal structs contain information that a reaction body will not normally use and cannot safely use (the data structure may change in the future).
 
 ## Non-User-Facing Structs
 
-Here is a class diagram of some of the basic classes used in the C runtime:
+The following structs are used internally in the C runtime and are required to have the same layout as the structs above:
 ```mermaid
 classDiagram
 class token_type_t {
@@ -54,18 +60,21 @@ class token_type_t {
 
 token_template_t <|-- token_type_t
 class token_template_t {
+    token_type_t type
     lf_token_t* token
     size_t length
 }
 
 lf_port_or_action_t <|-- token_template_t
 class lf_port_or_action_t {
+    token_template_t tmplt
     self_base_t* parent
     bool is_present
 }
 
 lf_port_base_t <|-- lf_port_or_action_t
 class lf_port_base_t {
+    lf_port_or_action_t base
     lf_sparse_io_record_t* sparse_record
     int destination_channel
     int num_destinations
