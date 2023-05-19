@@ -1,3 +1,5 @@
+**FIXME: Ignore this wiki for now. This is just thinking aloud.***
+
 The C target uses a form of "inheritance" in struct definitions.
 By convention, when a struct type `A` extends a struct type `B`, then the first field of `A` will have name `base` and type `B`.  For example,
 ```
