@@ -4,7 +4,7 @@ This page describes some basic structs used in the C runtime that the strategy o
 
 **FIXME:** The structs below omit an element that is currently the first element of all the structs:
 ```C
-    lf_token_type_t type
+    token_type_t type
 ```
 We hope to remove this to reduce memory footprint.
 
