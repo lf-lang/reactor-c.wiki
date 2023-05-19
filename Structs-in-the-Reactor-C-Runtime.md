@@ -1,46 +1,47 @@
 **FIXME: Ignore this wiki for now. This is just thinking aloud.**
 
-The C target uses a form of "inheritance" in struct definitions.
-By convention, when a struct type `B` "extends" a struct type `A`, then a field of `B` will have name `base` and type `A`.  For example,
-```C
-typedef struct {
-    int a_element;
-} A;
+This page describes some basic structs used in the C runtime that the strategy of [[Inheritance in C]].
 
-typedef struct {
-    A base;
-    int b_element;
-} B;
-```
-Given a pointer `p` of type `B*`, you can access `a_element` as `p->base.a_element`
-or as `((A*)p)->a_element`.
-The cast works because the `base` element is the first one in the struct.
-If you further extend the hierarchy:
-```C
-typedef struct {
-    int c_element;
-    B base;
-}
-```
-then you can access `a_element` as `p->base.base.a_element`,
-but a cast will no longer work because the `B` base is not the first element of the struct.
-We represent such a hierarchy by abusing UML class diagrams as follows:
+## User Facing Structs
+
+When a reaction body refers to a port or action by name, it sees structs whose type follow the following pattern:
 ```mermaid
 classDiagram
-class A {
-    int a_element
+class NNNN_portname_t {
+    bool is_present
+    lf_token_t* token
+    size_t length
+    self_base_t* parent
+    lf_port_internal_t _base
+    T value
 }
-B <|-- A
-class B {
-    A base
-    int a_element
+
+NNNN_portname_t <|-- lf_port_internal_t
+class lf_port_internal_t {
+    lf_sparse_io_record_t* sparse_record
+    int destination_channel
+    int num_destinations
 }
-C <|-- B
-class C {
-    int c_element
-    B base
+
+class NNNN_actionname_t {
+    bool is_present
+    lf_token_t* token
+    size_t length
+    self_base_t* parent
+    lf_action_internal_t _base
+    bool has_value
+    T value
 }
+
+NNNN_actionname_t <|-- lf_action_internal_t
+class lf_action_internal_t {
+   trigger_t* trigger
+}
+
+
 ```
+
+## Non-User-Facing Structs
 
 Here is a class diagram of some of the basic classes used in the C runtime:
 ```mermaid
@@ -63,14 +64,6 @@ class lf_port_or_action_t {
     bool is_present
 }
 
-class self_base_t {
-    allocation_record_t* allocations
-    struct reaction_t* executing_reaction
-    void* reactor_mutex [if LF_THREADED]
-    reactor_mode_state_t _lf__mode_state [if MODAL_REACTORS]
-}
-lf_port_or_action_t --> self_base_t
-
 lf_port_base_t <|-- lf_port_or_action_t
 class lf_port_base_t {
     lf_sparse_io_record_t* sparse_record
@@ -85,6 +78,38 @@ class lf_action_base_t {
 }
 
 lf_action_base_t --> trigger_t
+
+NNNNN_self_t <|-- self_base_t
+class NNNNN_self_t {
+    pointers to ports
+    pointers to actions
+    pointers to timers
+}
+```
+
+
+```mermaid
+classDiagram
+
+class self_base_t {
+    allocation_record_t* allocations
+    struct reaction_t* executing_reaction
+    void* reactor_mutex [if LF_THREADED]
+    reactor_mode_state_t _lf__mode_state [if MODAL_REACTORS]
+}
+NNNN_portname_t --> self_base_t
+NNNN_actionname_t --> self_base_t
+
+class lf_token_t {
+    void* value
+    size_t length
+    token_type_t* type
+    size_t ref_count
+    struct lf_token_t* next
+}
+NNNN_portname_t --> lf_token_t
+NNNN_actionname_t --> lf_token_t
+
 class trigger_t {
     reaction_t** reactions
     int number_of_reactions
@@ -102,35 +127,4 @@ class trigger_t {
     instant_t physical_time_of_arrival [if FEDERATED]
 }
 
-NNNNN_self_t <|-- self_base_t
-class NNNNN_self_t {
-    pointers to ports
-    pointers to actions
-    pointers to timers
-}
-
-class NNNN_portname_t {
-    bool is_present
-    lf_token_t* token
-    size_t length
-    lf_port_base_t _base
-    T value
-}
-
-class NNNN_actionname_t {
-    bool is_present
-    lf_token_t* token
-    size_t length
-    bool has_value
-    lf_action_base_t _base
-    T value
-}
-
-class lf_token_t {
-    void* value
-    size_t length
-    token_type_t* type
-    size_t ref_count
-    struct lf_token_t* next
-}
 ```
