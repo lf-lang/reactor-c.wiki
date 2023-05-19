@@ -82,8 +82,9 @@ class lf_port_base_t {
 
 lf_action_base_t <|-- lf_port_or_action_t
 class lf_action_base_t {
-    bool has_value
+    lf_port_or_action_t base
     trigger_t* trigger
+    bool has_value
 }
 
 lf_action_base_t --> trigger_t
