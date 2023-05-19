@@ -68,8 +68,8 @@ class token_template_t {
 lf_port_or_action_t <|-- token_template_t
 class lf_port_or_action_t {
     token_template_t tmplt
-    self_base_t* parent
     bool is_present
+    self_base_t* parent
 }
 
 lf_port_base_t <|-- lf_port_or_action_t
