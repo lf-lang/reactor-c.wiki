@@ -88,9 +88,20 @@ class NNNNN_self_t {
     pointers to timers
 }
 
-NNNN_portname_t <|-- lf_port_base_t
 class NNNN_portname_t {
+    bool is_present
+    lf_token_t* token
+    size_t length
+    lf_port_base_t _base
     T value
+}
+
+class lf_token_t {
+    void* value
+    size_t length
+    token_type_t* type
+    size_t ref_count
+    struct lf_token_t* next
 }
 
 NNNN_actionname_t <|-- lf_action_base_t
