@@ -87,6 +87,7 @@ class NNNNN_self_t {
 }
 ```
 
+## Supporting Structs
 
 ```mermaid
 classDiagram
