@@ -1,4 +1,4 @@
-This page describes some basic structs used in the C runtime.
+This page describes some basic structs used in the C runtime for actions and ports.
 The diagrams below use the strategy of [[Inheritance in C]].
 
 ## User Facing Structs
