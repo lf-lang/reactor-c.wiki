@@ -17,7 +17,6 @@ class NNNN_portname_t {
     lf_token_t* token
     size_t length
     bool is_present
-    self_base_t* parent
     lf_port_internal_t _base
     T value
 }
@@ -33,8 +32,8 @@ class NNNN_actionname_t {
     lf_token_t* token
     size_t length
     bool is_present
-    self_base_t* parent
     lf_action_internal_t _base
+    self_base_t* parent
     bool has_value
     T value
 }
@@ -73,24 +72,19 @@ class token_template_t {
     size_t length
 }
 
-lf_port_or_action_t <|-- token_template_t
-class lf_port_or_action_t {
+lf_port_base_t <|-- token_template_t
+class lf_port_base_t {
     token_template_t tmplt
     bool is_present
-    self_base_t* parent
-}
-
-lf_port_base_t <|-- lf_port_or_action_t
-class lf_port_base_t {
-    lf_port_or_action_t base
     lf_sparse_io_record_t* sparse_record
     int destination_channel
     int num_destinations
 }
 
-lf_action_base_t <|-- lf_port_or_action_t
+lf_action_base_t <|-- token_template_t
 class lf_action_base_t {
-    lf_port_or_action_t base
+    token_template_t tmplt
+    bool is_present
     trigger_t* trigger
     bool has_value
 }
