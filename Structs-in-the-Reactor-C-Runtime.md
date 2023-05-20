@@ -99,7 +99,7 @@ class self_base_t {
     void* reactor_mutex [if LF_THREADED]
     reactor_mode_state_t _lf__mode_state [if MODAL_REACTORS]
 }
-NNNN_actionname_t --> self_base_t
+NNNN_actionname_t --> self_base_t : parent
 
 class lf_token_t {
     void* value
@@ -130,5 +130,7 @@ class trigger_t {
 }
 
 lf_action_base_t --> trigger_t
+lf_action_base_t --> self_base_t : parent
+lf_action_base_t --> lf_token_t
 NNNN_actionname_t --> trigger_t
 ```
