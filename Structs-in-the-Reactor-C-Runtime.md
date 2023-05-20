@@ -1,12 +1,5 @@
-**FIXME: Ignore this wiki for now. This is just thinking aloud.**
-
-This page describes some basic structs used in the C runtime that the strategy of [[Inheritance in C]].
-
-**FIXME:** The structs below omit an element that is currently the first element of all the structs:
-```C
-    token_type_t type
-```
-We hope to remove this to reduce memory footprint.
+This page describes some basic structs used in the C runtime.
+The diagrams below use the strategy of [[Inheritance in C]].
 
 ## User Facing Structs
 
@@ -14,6 +7,7 @@ When a reaction body refers to a port or action by name, it sees structs whose t
 ```mermaid
 classDiagram
 class NNNN_portname_t {
+    token_type_t type
     lf_token_t* token
     size_t length
     bool is_present
@@ -29,6 +23,7 @@ class lf_port_internal_t {
 }
 
 class NNNN_actionname_t {
+    token_type_t type
     lf_token_t* token
     size_t length
     bool is_present
