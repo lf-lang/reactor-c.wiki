@@ -1,6 +1,22 @@
 This page describes some basic structs used in the C runtime for actions and ports.
 The diagrams below use the strategy of [[Inheritance in C]].
 
+The overall architecture is that each port and action has a custom struct type generated for it with a unique type name based on a hashcode (these unique codes are represented by `NNNN` in the diagrams below).
+When, within a reaction body, the code refers to an input or action by name, the variable's type is one of these custom types.
+Because these types are available in the generated header files and visible within the reaction bodies, we call them here "user-facing structs."
+They first few fields of the user-facing structs are common to all ports and actions; the last field is the value, and this field is specific to the particular port or action.
+To access the common fields, a collection of non-user-facing struct types are defined that are guaranteed of having exactly the same layout as the user-facing structs for the fields they define.  Hence, given a pointer to an instance of `NNNN_portname_t`, the pointer can be cast to `token_type_t*`, `token_template_t*`, or `lf_port_base_t*`.
+
+Consider a reaction like this:
+```
+reaction(in) -> out {= ... =}
+```
+Within the body of the reaction, `in` will have type `idNNNN_in_t*` where `id` is derived from the name of the reactor and `NNNN` is a hashcode. The `in` pointer will actually point to the **output port** of the reactor that is sending data to this reactor.
+Thus, when a reaction reads `in->value`, it is directly reading the `value` field of the corresponding output port (unless the input port is declared `mutable`, in which case this may point to a copy).
+
+Each input port, action, and timer also has an instance of `trigger_t` on the self struct of the parent reactor.
+The `trigger_t` struct contains the information needed to trigger reactions when an event is present on this trigger.
+
 ## User Facing Structs
 
 When a reaction body refers to a port or action by name, it sees structs whose type follow the following pattern:
