@@ -86,6 +86,7 @@ class lf_action_base_t {
     token_template_t tmplt
     bool is_present
     trigger_t* trigger
+    self_base_t* parent
     bool has_value
 }
 
