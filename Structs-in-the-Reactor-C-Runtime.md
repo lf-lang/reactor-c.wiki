@@ -99,7 +99,6 @@ class self_base_t {
     void* reactor_mutex [if LF_THREADED]
     reactor_mode_state_t _lf__mode_state [if MODAL_REACTORS]
 }
-NNNN_portname_t --> self_base_t
 NNNN_actionname_t --> self_base_t
 
 class lf_token_t {
@@ -110,6 +109,7 @@ class lf_token_t {
     struct lf_token_t* next
 }
 NNNN_portname_t --> lf_token_t
+lf_port_base_t --> lf_token_t
 NNNN_actionname_t --> lf_token_t
 
 class trigger_t {
@@ -129,4 +129,6 @@ class trigger_t {
     instant_t physical_time_of_arrival [if FEDERATED]
 }
 
+lf_action_base_t --> trigger_t
+NNNN_actionname_t --> trigger_t
 ```
