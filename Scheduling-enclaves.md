@@ -39,5 +39,9 @@ The ConnectionReactor will officially belong to the environment of the **destina
 
 The ConnectionReactor will have two state variables. `source_environment` and `destination_environment`. The code-generator will have to initialize these to be pointers to the source and destination environments, respectively. Technically, the destination environment pointer is redundant, but it is there for clarity.
 
-Due to both the reactions in the ConnectionReactor exchanging tokens through the action on the self-struct, there has to be some mutual exclusion between them. This would normally be implemented by the level assignments, but as they execute in different environments they might execute concurrently. This can be achieved by adding a `reactor_mutex` on the self-struct which then both environments will have to acquire 
+Due to both the reactions in the ConnectionReactor exchanging tokens through the action on the self-struct, there has to be some mutual exclusion between them. This would normally be implemented by the level assignments, but as they execute in different environments they might execute concurrently. This can be achieved by adding a `reactor_mutex` on the self-struct which then both environments will have to acquire.
+
+This means that we will have the following mutex acquisitions in the ConnectionReactor:
+
+
    
