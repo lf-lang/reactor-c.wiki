@@ -127,7 +127,9 @@ class lf_token_t {
     struct lf_token_t* next
 }
 NNNN_portname_t --> lf_token_t
+NNNN_portname_t --> self_base_t : source_reactor
 lf_port_base_t --> lf_token_t
+lf_port_base_t --> self_base_t : source_reactor
 NNNN_actionname_t --> lf_token_t
 
 class trigger_t {
