@@ -21,7 +21,8 @@ typedef struct {
 }
 ```
 then you can access `a_element` as `p->base.base.a_element`,
-but a cast will no longer work because the `B` base is not the first element of the struct.
+but a cast will no longer work because the `B` base is not the first element of the struct
+(the field perhaps should not be called `base`).
 We represent such a hierarchy by abusing UML class diagrams as follows:
 ```mermaid
 classDiagram
