@@ -36,6 +36,7 @@ class lf_port_internal_t {
     lf_sparse_io_record_t* sparse_record
     int destination_channel
     int num_destinations
+    self_base_t* source_reactor
 }
 
 class NNNN_actionname_t {
@@ -90,6 +91,7 @@ class lf_port_base_t {
     lf_sparse_io_record_t* sparse_record
     int destination_channel
     int num_destinations
+    self_base_t* source_reactor
 }
 
 lf_action_base_t <|-- token_template_t
