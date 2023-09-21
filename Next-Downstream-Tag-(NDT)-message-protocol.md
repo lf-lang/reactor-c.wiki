@@ -1,5 +1,3 @@
-This issue is inherited from [this discussion](https://github.com/lf-lang/lingua-franca/discussions/1626), mostly from @edwardalee's description. I'm writing this issue to try to make a more readable document as that discussion is very long. 
-
 # Motivation
 <img width="592" alt="image" src="https://user-images.githubusercontent.com/8513334/223158587-664148b6-eeb6-4ce4-a5d3-41df5961f24e.png">
 Suppose that the Sender, which triggers at 100ms intervals, only occasionally sends an output message, say, on average, every few seconds. Currently, Sender sends LTC, ABS, and NET messages every 100 msec, even with no interesting information. In the below visualization (from @ChadliaJerad), the RTI is on the left, the Sender in the middle, and the Receiver on the right. Every message is redundant because Receiver has nothing to do with those messages (its next event tag is 2 sec, which is the timeout value). So if we can eliminate those messages, network overhead can be reduced.
